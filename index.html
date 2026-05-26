@@ -1,0 +1,1512 @@
+<!-- =========================================
+DESONECTA APP — ULTRA PREMIUM
+HTML + CSS + JAVASCRIPT
+========================================= -->
+
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Desconecta</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* =========================
+RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#F7F4FF;
+color:#24104F;
+overflow-x:hidden;
+
+}
+
+/* =========================
+TELAS
+========================= */
+
+.screen{
+
+display:none;
+padding:24px;
+padding-bottom:130px;
+min-height:100vh;
+
+}
+
+.active{
+
+display:block;
+
+}
+
+/* =========================
+TOPO
+========================= */
+
+.hero{
+
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:20px;
+
+}
+
+.hero h1{
+
+font-size:52px;
+line-height:1.05;
+margin-top:10px;
+font-weight:700;
+
+}
+
+.hero p{
+
+margin-top:18px;
+font-size:18px;
+line-height:1.7;
+color:#6B5A99;
+
+}
+
+.hero-image{
+
+width:95px;
+height:95px;
+
+border-radius:30px;
+
+background:#E9D5FF;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:42px;
+
+}
+
+/* =========================
+CARDS
+========================= */
+
+.card{
+
+background:white;
+padding:28px;
+border-radius:34px;
+margin-top:28px;
+
+box-shadow:
+0 8px 24px rgba(0,0,0,0.05);
+
+}
+
+/* =========================
+FOCO
+========================= */
+
+.focus-card{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+
+}
+
+.focus-circle{
+
+width:170px;
+height:170px;
+
+border-radius:50%;
+
+background:
+conic-gradient(
+#8B5CF6 72%,
+#E9D5FF 0%
+);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+.circle-inner{
+
+width:130px;
+height:130px;
+
+border-radius:50%;
+
+background:white;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+}
+
+.circle-inner h2{
+
+font-size:48px;
+color:#7C3AED;
+
+}
+
+.circle-inner span{
+
+font-size:22px;
+font-weight:700;
+color:#7C3AED;
+
+}
+
+.circle-inner p{
+
+margin-top:5px;
+color:#7E749C;
+
+}
+
+.focus-text{
+
+font-size:26px;
+font-weight:700;
+line-height:1.4;
+
+}
+
+/* =========================
+MODO DESCONECTA
+========================= */
+
+.disconnect{
+
+background:#220B52;
+color:white;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.disconnect h2{
+
+font-size:28px;
+
+}
+
+.disconnect p{
+
+margin-top:12px;
+line-height:1.7;
+max-width:220px;
+
+}
+
+/* =========================
+SWITCH
+========================= */
+
+.switch{
+
+position:relative;
+width:70px;
+height:38px;
+
+}
+
+.switch input{
+
+display:none;
+
+}
+
+.slider{
+
+position:absolute;
+inset:0;
+
+background:#ffffff44;
+border-radius:50px;
+
+}
+
+.slider:before{
+
+content:'';
+
+position:absolute;
+
+width:30px;
+height:30px;
+
+background:white;
+
+border-radius:50%;
+
+left:4px;
+top:4px;
+
+transition:0.3s;
+
+}
+
+input:checked + .slider{
+
+background:#8B5CF6;
+
+}
+
+input:checked + .slider:before{
+
+transform:translateX(32px);
+
+}
+
+/* =========================
+ATALHOS
+========================= */
+
+.shortcuts{
+
+display:flex;
+flex-direction:column;
+gap:18px;
+margin-top:30px;
+
+}
+
+.shortcut{
+
+background:white;
+
+padding:22px;
+
+border-radius:30px;
+
+display:flex;
+align-items:center;
+gap:18px;
+
+box-shadow:
+0 6px 18px rgba(0,0,0,0.04);
+
+cursor:pointer;
+
+transition:0.25s;
+
+}
+
+.shortcut:hover{
+
+transform:translateY(-4px);
+
+}
+
+.shortcut-icon{
+
+width:65px;
+height:65px;
+
+border-radius:22px;
+
+background:#F3E8FF;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:30px;
+
+}
+
+.shortcut-info h3{
+
+font-size:22px;
+
+}
+
+.shortcut-info p{
+
+margin-top:6px;
+font-size:15px;
+color:#7E749C;
+
+}
+
+/* =========================
+FRASE
+========================= */
+
+.quote{
+
+background:#F3E8FF;
+
+padding:28px;
+
+border-radius:30px;
+
+margin-top:30px;
+
+font-size:20px;
+line-height:1.8;
+
+color:#6B21A8;
+
+}
+
+/* =========================
+ESTATÍSTICAS
+========================= */
+
+.big-number{
+
+font-size:62px;
+font-weight:700;
+margin-top:18px;
+color:#7C3AED;
+
+}
+
+.sub{
+
+margin-top:10px;
+font-size:18px;
+color:#16A34A;
+
+}
+
+/* =========================
+BARRAS
+========================= */
+
+.bar{
+
+height:20px;
+background:#E9D5FF;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+
+}
+
+.bar-fill{
+
+height:100%;
+background:#8B5CF6;
+width:65%;
+
+}
+
+/* =========================
+RECOMPENSAS
+========================= */
+
+.points{
+
+font-size:54px;
+font-weight:700;
+color:#F59E0B;
+margin-top:12px;
+
+}
+
+.badge{
+
+margin-top:18px;
+
+background:#FEF3C7;
+
+padding:16px;
+
+border-radius:22px;
+
+font-weight:600;
+
+}
+
+/* =========================
+DIÁRIO
+========================= */
+
+textarea{
+
+width:100%;
+height:180px;
+
+border:none;
+
+background:#FAF7FF;
+
+padding:20px;
+
+border-radius:24px;
+
+font-size:16px;
+
+resize:none;
+
+outline:none;
+
+margin-top:20px;
+
+}
+
+/* =========================
+BOTÕES
+========================= */
+
+.buttons{
+
+display:flex;
+gap:18px;
+margin-top:30px;
+
+}
+
+.btn{
+
+background:#8B5CF6;
+
+border:none;
+
+color:white;
+
+padding:18px 34px;
+
+border-radius:24px;
+
+font-size:18px;
+font-weight:700;
+
+cursor:pointer;
+
+}
+
+.secondary{
+
+background:#312B45;
+
+}
+
+/* =========================
+TIMER
+========================= */
+
+.timer-screen{
+
+position:fixed;
+inset:0;
+
+background:#120824;
+
+display:none;
+
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+z-index:999;
+
+padding:24px;
+
+}
+
+.timer-circle{
+
+width:310px;
+height:310px;
+
+border-radius:50%;
+
+border:16px solid #8B5CF6;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+.timer-inner{
+
+text-align:center;
+color:white;
+
+}
+
+.timer-time{
+
+font-size:82px;
+font-weight:700;
+margin-top:10px;
+
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+
+position:fixed;
+
+bottom:16px;
+left:16px;
+right:16px;
+
+background:white;
+
+padding:18px;
+
+border-radius:32px;
+
+display:flex;
+justify-content:space-around;
+
+box-shadow:
+0 8px 24px rgba(0,0,0,0.08);
+
+}
+
+.nav-item{
+
+text-align:center;
+font-size:14px;
+font-weight:600;
+color:#7C3AED;
+
+cursor:pointer;
+
+}
+
+/* =========================
+RESPONSIVO
+========================= */
+
+@media(max-width:430px){
+
+.focus-card{
+
+flex-direction:column;
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:44px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================
+HOME
+========================================= -->
+
+<div
+class="screen active"
+id="homeScreen">
+
+<div class="hero">
+
+<div>
+
+<h2>Olá 👋</h2>
+
+<h1>
+Desconecta
+</h1>
+
+<p>
+Controle seu tempo digital,
+reduza distrações e melhore
+sua saúde mental.
+</p>
+
+</div>
+
+<div class="hero-image">
+🌿
+</div>
+
+</div>
+
+<!-- FOCO -->
+
+<div class="card focus-card">
+
+<div class="focus-circle">
+
+<div class="circle-inner">
+
+<h2 id="focusMinutes">
+0
+</h2>
+
+<span>min</span>
+
+<p>focados</p>
+
+</div>
+
+</div>
+
+<div class="focus-text">
+
+Você está evoluindo 💜
+
+</div>
+
+</div>
+
+<!-- MODO DESCONECTA -->
+
+<div class="card disconnect">
+
+<div>
+
+<h2>
+Modo Desconecta
+</h2>
+
+<p>
+Menos redes sociais.
+Mais vida real.
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="disconnectSwitch">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<!-- ATALHOS -->
+
+<div class="shortcuts">
+
+<div
+class="shortcut"
+onclick="openTimer()">
+
+<div class="shortcut-icon">
+🎯
+</div>
+
+<div class="shortcut-info">
+
+<h3>Foco</h3>
+
+<p>
+Sessão profunda
+</p>
+
+</div>
+
+</div>
+
+<div
+class="shortcut"
+onclick="openScreen('statsScreen')">
+
+<div class="shortcut-icon">
+📊
+</div>
+
+<div class="shortcut-info">
+
+<h3>Estatísticas</h3>
+
+<p>
+Tempo e progresso
+</p>
+
+</div>
+
+</div>
+
+<div
+class="shortcut"
+onclick="openScreen('wellnessScreen')">
+
+<div class="shortcut-icon">
+🧠
+</div>
+
+<div class="shortcut-info">
+
+<h3>Bem-estar</h3>
+
+<p>
+Sono e relaxamento
+</p>
+
+</div>
+
+</div>
+
+<div
+class="shortcut"
+onclick="openScreen('journalScreen')">
+
+<div class="shortcut-icon">
+📝
+</div>
+
+<div class="shortcut-info">
+
+<h3>Diário</h3>
+
+<p>
+Escreva pensamentos
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FRASE -->
+
+<div
+class="quote"
+id="quote">
+
+Desconectar também é autocuidado 💜
+
+</div>
+
+</div>
+
+<!-- =========================================
+ESTATÍSTICAS
+========================================= -->
+
+<div
+class="screen"
+id="statsScreen">
+
+<h1>
+📊 Estatísticas
+</h1>
+
+<div class="card">
+
+<h2>
+Tempo de foco
+</h2>
+
+<div
+class="big-number"
+id="focusHours">
+
+0h 00m
+
+</div>
+
+<p class="sub">
+Hoje você evoluiu 🌱
+</p>
+
+<div class="bar">
+
+<div class="bar-fill"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+Uso estimado do celular
+</h2>
+
+<div
+class="big-number"
+id="usageTime">
+
+5h 42m
+
+</div>
+
+<p class="sub">
+Redução de 1h hoje
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+Sistema de recompensas
+</h2>
+
+<div
+class="points"
+id="points">
+
+0 pts
+
+</div>
+
+<div class="badge">
+
+🏆 Conquista:
+Primeira sessão concluída
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+Detector de uso excessivo
+</h2>
+
+<p style="margin-top:16px; line-height:1.8;">
+
+⚠️ Você está há muito tempo
+utilizando o celular.
+
+Considere:
+<br><br>
+
+🌱 Fazer uma pausa<br>
+🚶 Caminhar<br>
+💧 Beber água<br>
+🧘 Relaxar por 5 minutos
+
+</p>
+
+</div>
+
+</div>
+
+<!-- =========================================
+BEM-ESTAR
+========================================= -->
+
+<div
+class="screen"
+id="wellnessScreen">
+
+<h1>
+🧠 Bem-estar Digital
+</h1>
+
+<div class="card">
+
+<h2>
+Sono saudável 🌙
+</h2>
+
+<p style="margin-top:18px; line-height:1.9;">
+
+Evite telas antes de dormir.
+A luz azul pode atrapalhar
+seu descanso.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+Exercício de respiração 🧘
+</h2>
+
+<p style="margin-top:18px; line-height:1.9;">
+
+Respire profundamente por
+4 segundos.
+Segure por 4.
+Expire lentamente.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+Dicas de produtividade ⚡
+</h2>
+
+<p style="margin-top:18px; line-height:1.9;">
+
+• Use foco profundo<br>
+• Faça pausas curtas<br>
+• Reduza notificações<br>
+• Organize horários
+
+</p>
+
+</div>
+
+</div>
+
+<!-- =========================================
+DIÁRIO
+========================================= -->
+
+<div
+class="screen"
+id="journalScreen">
+
+<h1>
+📝 Diário
+</h1>
+
+<div class="card">
+
+<p>
+Como você está hoje?
+</p>
+
+<textarea
+id="journalInput"
+placeholder="Escreva aqui..."></textarea>
+
+<div class="buttons">
+
+<button
+class="btn"
+onclick="saveJournal()">
+
+Salvar
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- =========================================
+TIMER
+========================================= -->
+
+<div
+class="timer-screen"
+id="timerScreen">
+
+<div class="timer-circle">
+
+<div class="timer-inner">
+
+<p>
+Modo Foco
+</p>
+
+<div
+class="timer-time"
+id="timerText">
+
+25:00
+
+</div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn"
+id="startBtn">
+
+Iniciar
+
+</button>
+
+<button
+class="btn secondary"
+id="resetBtn">
+
+Resetar
+
+</button>
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn secondary"
+onclick="closeTimer()">
+
+Voltar
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =========================================
+NAVBAR
+========================================= -->
+
+<div class="navbar">
+
+<div
+class="nav-item"
+onclick="openScreen('homeScreen')">
+
+🏠
+<br>
+Home
+
+</div>
+
+<div
+class="nav-item"
+onclick="openTimer()">
+
+🎯
+<br>
+Foco
+
+</div>
+
+<div
+class="nav-item"
+onclick="openScreen('statsScreen')">
+
+📊
+<br>
+Dados
+
+</div>
+
+<div
+class="nav-item"
+onclick="openScreen('wellnessScreen')">
+
+🧠
+<br>
+Bem-estar
+
+</div>
+
+</div>
+
+<!-- =========================================
+JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================
+TELAS
+========================= */
+
+function openScreen(screenId){
+
+document
+.querySelectorAll('.screen')
+.forEach(screen => {
+
+screen.classList.remove(
+'active'
+);
+
+});
+
+document
+.getElementById(screenId)
+.classList.add('active');
+
+}
+
+/* =========================
+TIMER
+========================= */
+
+let timer;
+
+let running = false;
+
+let seconds = 1500;
+
+let totalFocus = 0;
+
+let points = 0;
+
+const timerText =
+document.getElementById(
+'timerText'
+);
+
+const startBtn =
+document.getElementById(
+'startBtn'
+);
+
+const resetBtn =
+document.getElementById(
+'resetBtn'
+);
+
+/* ABRIR */
+
+function openTimer(){
+
+document
+.getElementById(
+'timerScreen'
+)
+.style.display = 'flex';
+
+}
+
+/* FECHAR */
+
+function closeTimer(){
+
+document
+.getElementById(
+'timerScreen'
+)
+.style.display = 'none';
+
+}
+
+/* FORMATAR */
+
+function updateTimer(){
+
+let mins =
+Math.floor(seconds / 60);
+
+let secs =
+seconds % 60;
+
+timerText.innerHTML =
+
+String(mins).padStart(2,'0')
++
+':'
++
+String(secs).padStart(2,'0');
+
+}
+
+/* INICIAR */
+
+startBtn.onclick = () => {
+
+if(!running){
+
+running = true;
+
+startBtn.innerHTML =
+'Pausar';
+
+timer = setInterval(() => {
+
+seconds--;
+
+updateTimer();
+
+if(seconds <= 0){
+
+clearInterval(timer);
+
+running = false;
+
+startBtn.innerHTML =
+'Iniciar';
+
+/* SALVAR FOCO */
+
+totalFocus += 25;
+
+localStorage.setItem(
+'focusMinutes',
+totalFocus
+);
+
+/* RECOMPENSAS */
+
+points += 50;
+
+localStorage.setItem(
+'points',
+points
+);
+
+updateStats();
+
+alert(
+'🌱 Sessão concluída!\n\nVocê ganhou 50 pontos.'
+);
+
+}
+
+},1000);
+
+}else{
+
+running = false;
+
+clearInterval(timer);
+
+startBtn.innerHTML =
+'Iniciar';
+
+}
+
+};
+
+/* RESET */
+
+resetBtn.onclick = () => {
+
+clearInterval(timer);
+
+running = false;
+
+seconds = 1500;
+
+updateTimer();
+
+startBtn.innerHTML =
+'Iniciar';
+
+};
+
+/* =========================
+ESTATÍSTICAS
+========================= */
+
+function updateStats(){
+
+let savedFocus =
+localStorage.getItem(
+'focusMinutes'
+);
+
+if(savedFocus){
+
+totalFocus =
+parseInt(savedFocus);
+
+}
+
+let savedPoints =
+localStorage.getItem(
+'points'
+);
+
+if(savedPoints){
+
+points =
+parseInt(savedPoints);
+
+}
+
+/* MINUTOS */
+
+document.getElementById(
+'focusMinutes'
+).innerHTML =
+totalFocus;
+
+/* HORAS */
+
+let hrs =
+Math.floor(totalFocus / 60);
+
+let mins =
+totalFocus % 60;
+
+document.getElementById(
+'focusHours'
+).innerHTML =
+
+hrs + 'h ' + mins + 'm';
+
+/* PONTOS */
+
+document.getElementById(
+'points'
+).innerHTML =
+
+points + ' pts';
+
+}
+
+/* =========================
+DIÁRIO
+========================= */
+
+function saveJournal(){
+
+let text =
+document.getElementById(
+'journalInput'
+).value;
+
+localStorage.setItem(
+'journal',
+text
+);
+
+alert(
+'Diário salvo 💜'
+);
+
+}
+
+/* =========================
+FRASES
+========================= */
+
+const quotes = [
+
+'Menos tela. Mais vida.',
+
+'Seu foco vale mais que distrações.',
+
+'Seu cérebro também merece descanso.',
+
+'Desconectar também é autocuidado 💜',
+
+'Pequenas pausas mudam grandes rotinas.',
+
+'Você não precisa responder tudo agora.'
+
+];
+
+function randomQuote(){
+
+let random = Math.floor(
+Math.random() *
+quotes.length
+);
+
+document.getElementById(
+'quote'
+).innerHTML =
+quotes[random];
+
+}
+
+setInterval(
+randomQuote,
+7000
+);
+
+/* =========================
+MODO DESCONECTA
+========================= */
+
+document.getElementById(
+'disconnectSwitch'
+).addEventListener(
+'change',
+function(){
+
+if(this.checked){
+
+document.body.style.filter =
+'brightness(0.92)';
+
+alert(
+'🌱 Modo Desconecta ativado'
+);
+
+}else{
+
+document.body.style.filter =
+'brightness(1)';
+
+}
+
+});
+
+/* =========================
+CARREGAR
+========================= */
+
+window.onload = () => {
+
+updateTimer();
+
+updateStats();
+
+randomQuote();
+
+/* CARREGAR DIÁRIO */
+
+const savedJournal =
+localStorage.getItem(
+'journal'
+);
+
+if(savedJournal){
+
+document.getElementById(
+'journalInput'
+).value =
+savedJournal;
+
+}
+
+};
+
+</script>
+
+</body>
+
+</html>
